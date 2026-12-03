@@ -1,0 +1,96 @@
+/* Base: reinicio, tipografía, botones, tarjetas, ideas clave, magnitudes, pie de página y botón flotante. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{font-family:var(--display);font-weight:700;color:var(--ink);line-height:1.06;letter-spacing:-.03em;margin:0;overflow-wrap:break-word}
+h3,h4,h5{font-family:var(--sans);font-weight:700;color:var(--ink);line-height:1.2;letter-spacing:-.01em;margin:0}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--night)}
+strong,b{font-weight:700}
+::selection{background:var(--gold);color:var(--night)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:96px 0;scroll-margin-top:84px}
+@media(max-width:700px){section{padding:64px 0}.wrap{padding:0 20px}}
+
+/* Encabezado de sección: una etiqueta con punto de color, el título y una bajada */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:7px 16px 7px 12px;border-radius:var(--pill);background:var(--blue-soft);color:var(--blue);font:700 14.5px/1.2 var(--sans)}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.head{margin-bottom:48px}
+.head>*{max-width:760px}
+.head h2{font-size:clamp(28px,3.9vw,46px);margin-bottom:18px}
+.head p{margin:0 0 12px;color:var(--ink-2)}
+.head p.eyebrow{color:var(--blue)}
+
+/* Botones: píldoras con un poco de movimiento al pasar el cursor */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 28px;border:2px solid transparent;border-radius:var(--pill);font:700 16.5px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn.primary{background:var(--night);color:#fff}
+.btn.primary:hover{background:var(--blue);color:#fff;box-shadow:0 14px 28px -12px rgba(29,65,196,.7)}
+.btn.ghost{border-color:var(--night);color:var(--night);background:transparent}
+.btn.ghost:hover{background:var(--night);color:#fff}
+.btn:focus-visible,.fab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* Tarjetas */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r3);padding:28px;box-shadow:var(--sh-1)}
+.card .ico{width:54px;height:54px;border-radius:18px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.grid>.card:nth-child(3n) .ico{background:var(--gold-soft);color:var(--gold-ink)}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0;font-size:16.5px;color:var(--ink-2)}
+.card p+p{margin-top:10px}
+
+/* Idea clave: el concepto que hay detrás de lo que se está viendo */
+.idea,.note{position:relative;max-width:840px;border-radius:var(--r3);background:var(--gold-soft);color:var(--night)}
+.note{padding:18px 24px;border:2px solid var(--gold)}
+.note p{margin:0 0 8px;font-size:16px}
+.note p:last-child{margin:0}
+.idea{margin:24px 0;padding:22px 26px 22px 92px;border:2px solid var(--gold)}
+.idea::before{content:"";position:absolute;left:22px;top:22px;width:50px;height:50px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230A1850' d='M13.2 2 4.5 13.6h5.9L9.4 22l9.1-12.1h-6z'/%3E%3C/svg%3E") center/26px no-repeat}
+.idea>small{display:block;margin:0 0 3px;font:700 14px/1.2 var(--sans);color:var(--gold-ink)}
+.idea>b:first-of-type,.idea>.t{display:block;margin:0 0 8px;font:800 20px/1.25 var(--sans);color:var(--night);letter-spacing:-.01em}
+.idea p{margin:0 0 8px;font-size:16px;color:var(--night)}
+.idea p:last-child{margin:0}
+.idea .eq,.note .eq{display:inline-block;margin:2px 0;padding:3px 12px;background:#fff;border:2px solid var(--gold);border-radius:var(--r1);font:600 17px/1.4 var(--display);letter-spacing:-.02em;color:var(--night)}
+@media(max-width:560px){.idea{padding:20px 20px 20px 20px}.idea::before{position:static;display:block;margin:0 0 12px;width:44px;height:44px;background-size:24px}}
+
+/* Magnitudes: el mismo color en texto, gráficas y simulador */
+.mag{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-weight:700}
+.mag::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;align-self:center}
+.mag.v{color:var(--blue)}.mag.i{color:var(--gold-ink)}.mag.i::before{background:var(--gold)}.mag.p{color:var(--night)}.mag.p::before{background:var(--night)}
+
+/* Ecuación V × I = P en tres bloques de color */
+.vip{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+.vip>div{position:relative;overflow:hidden;border-radius:var(--r4);padding:30px 28px 34px}
+.vip>div::before{position:absolute;right:18px;bottom:-12px;font:600 clamp(84px,9vw,120px)/1 var(--display);letter-spacing:-.03em;opacity:.16;pointer-events:none}
+.vip .v{background:var(--blue);color:#fff}.vip .v::before{content:"V"}
+.vip .i{background:var(--gold);color:var(--night)}.vip .i::before{content:"I"}
+.vip .p{background:var(--sky);color:var(--night)}.vip .p::before{content:"P"}
+.vip b{position:relative;display:block;font:800 22px/1.2 var(--sans);margin-bottom:10px;letter-spacing:-.01em}
+.vip p{position:relative;margin:0;font-size:16px;line-height:1.5;max-width:30ch}
+.vip .f{position:relative;display:inline-block;margin-top:16px;padding:6px 16px;border-radius:var(--pill);background:var(--night);color:#fff;font:600 16px var(--display);letter-spacing:-.02em}
+.vip .op{align-self:center;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--night);color:#fff;font:600 22px/1 var(--display)}
+@media(max-width:900px){.vip{grid-template-columns:minmax(0,1fr);gap:10px}.vip .op{justify-self:center;width:40px;height:40px;font-size:19px}}
+
+/* Etiqueta pequeña */
+.pill{display:inline-block;border:2px solid rgba(255,255,255,.4);color:#fff;font:700 14px/1 var(--sans);letter-spacing:.04em;padding:9px 16px;border-radius:var(--pill)}
+
+/* Atajo flotante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px 0 18px;border-radius:var(--pill);background:var(--night);color:#fff;font:700 16px var(--sans);text-decoration:none;box-shadow:var(--sh-float);transition:opacity .2s,transform .2s,background .2s}
+.fab:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.fab.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media(max-width:480px){.fab{right:14px;bottom:14px}}
+
+footer{position:relative;background:var(--night);color:#fff;padding:72px 0 56px;font-size:15.5px;margin-top:24px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rule)}
+footer .wrap{display:grid;gap:4px;justify-items:start}
+footer .pill{margin-bottom:18px}
+footer p{margin:2px 0;color:#D3DEF7;max-width:70ch}
+footer strong{color:#fff;font:600 26px var(--display);letter-spacing:-.03em}
+footer .f-brand{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+footer .f-brand svg{flex:none}
+
+.card:hover,.tile:hover,.cprod:hover{box-shadow:var(--sh-1)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.fab{transition:none}.btn:hover,.fab:hover{transform:none}}

@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1850">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<title>Solvia · Cotizador solar para Culiacán y todo México</title>
+<meta name="description" content="Solvia convierte el consumo de un recibo de luz en una propuesta solar: paneles, inversor, baterías, cables, tarifas de CFE, VPN, TIR y PDF. Proyecto TE1020.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Solvia">
+<meta property="og:title" content="Solvia · Cotizador solar para Culiacán y todo México">
+<meta property="og:description" content="Solvia convierte el consumo de un recibo de luz en una propuesta solar: paneles, inversor, baterías, cables, tarifas de CFE, VPN, TIR y PDF. Proyecto TE1020.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Solvia: un rayo dorado sobre una celda solar azul rey, con el texto Cotizador solar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solvia · Cotizador solar para Culiacán y todo México">
+<meta name="twitter:description" content="Solvia convierte el consumo de un recibo de luz en una propuesta solar: paneles, inversor, baterías, cables, tarifas de CFE, VPN, TIR y PDF. Proyecto TE1020.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/quick.css">
+<link rel="stylesheet" href="css/context.css">
+<link rel="stylesheet" href="css/show3d.css">
+<link rel="stylesheet" href="css/wizard.css">
+<link rel="stylesheet" href="css/view3d.css">
+<link rel="stylesheet" href="css/catalog.css">
+<link rel="stylesheet" href="css/sim.css">
+<link rel="stylesheet" href="css/explainer.css">
+<link rel="stylesheet" href="css/memoria.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/print.css">
+<script>
+/* La animación de bienvenida solo se reproduce en la primera visita de la sesión. */
+try { if (sessionStorage.getItem('solvia_intro') === '1') document.documentElement.classList.add('no-intro'); } catch (e) { /* sin almacenamiento */ }
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 220 220">
+      <defs>
+        <linearGradient id="lgDawn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A1850"/><stop offset=".55" stop-color="#1D41C4"/><stop offset="1" stop-color="#4D74E8"/></linearGradient>
+        <clipPath id="disc"><circle cx="110" cy="110" r="100"/></clipPath>
+      </defs>
+      <circle cx="110" cy="110" r="100" fill="url(#lgDawn)"/>
+      <g clip-path="url(#disc)" stroke="#FFFFFF" stroke-width="2.5" opacity="0.38">
+        <line x1="60" y1="0" x2="60" y2="220"/><line x1="110" y1="0" x2="110" y2="220"/><line x1="160" y1="0" x2="160" y2="220"/>
+        <line x1="0" y1="60" x2="220" y2="60"/><line x1="0" y1="110" x2="220" y2="110"/><line x1="0" y1="160" x2="220" y2="160"/>
+      </g>
+      <circle cx="110" cy="110" r="97" fill="none" stroke="#D4AF37" stroke-width="5"/>
+      <polygon points="124,34 72,118 106,118 92,186 150,98 114,98" fill="#D4AF37" stroke="#0A1850" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="prog" aria-hidden="true"></div>
+<div class="intro" id="intro" role="dialog" aria-label="Bienvenida a Solvia">
+  <button type="button" class="intro-skip" id="introSkip">Saltar intro</button>
+  <div class="i-stage" id="stage">
+    <div class="i-pvw"><div class="i-pv" id="pv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="i-ring" id="ring"></div>
+    <div class="i-flash" id="flash"></div>
+    <div class="i-sparks" id="sparks"></div>
+    <svg class="i-lg" id="lg" role="img" aria-label="Logo de Solvia"><use href="#logo"/></svg>
+    <div class="i-wm" id="wm"><span>Solvia</span><small>Cotizador solar para Culiacán y todo México</small></div>
+  </div>
+</div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="Solvia, inicio">
+      <svg width="40" height="40" role="img" aria-label="Logo de Solvia"><use href="#logo"/></svg>
+      <span>Solvia</span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir el menú"><span class="menu-ico" aria-hidden="true"></span><span class="txt">Menú</span></button>
+    <nav id="mainNav" aria-label="Principal">
+      <a href="#contexto">Contexto</a>
+      <a href="#cotizador-3d">Cotizador 3D</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#fotovoltaico">Cómo funciona</a>
+      <a href="#memoria">Memoria de cálculo</a>
+      <a href="acerca.html">Acerca del proyecto</a>
+      <a class="nav-cta" href="#cotizador">Cotizar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <canvas class="sunfield" id="sunfield" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <button type="button" class="loc-chip" id="hero-loc" onclick="document.getElementById('contexto').scrollIntoView({behavior:'smooth'})" aria-label="Cambiar ubicación"><span class="dot"></span><b>Culiacán, Sinaloa</b><em>Cambiar</em></button>
+      <h1>Del recibo de luz a una propuesta solar clara</h1>
+      <p class="lead">Captura lo que consume una casa, escuela u oficina y obtén cuántos paneles necesita, qué inversor le conviene, cuánto cuesta y en cuánto tiempo se paga.</p>
+      <div class="actions">
+        <a class="btn primary" href="#cotizador">Cotizar mi sistema solar</a>
+        <a class="btn ghost" href="#cotizador" data-open3d>Ver mi techo en 3D</a>
+        <a class="btn ghost" href="#simulador">Probar el simulador de celdas</a>
+      </div>
+      <p class="tag">Proyecto final TE1020 · Matrícula A01744281 · <a href="acerca.html">Acerca del proyecto</a></p>
+    </div>
+    <div class="quick" id="quick" aria-label="Estimación rápida">
+      <div class="q-head"><span class="q-dot"></span><strong>Estimación en 10 segundos</strong><small>Usa el mismo cálculo del cotizador, con el consumo mensual de tu recibo</small></div>
+      <label class="q-sl"><span>Consumo mensual: <b id="qk">450</b> kWh</span><input id="qkwh" type="range" min="50" max="3000" step="10" value="450" aria-label="Consumo mensual en kWh"></label>
+      <div class="q-row">
+        <label>Tarifa del recibo<select id="qtid" aria-label="Tarifa del recibo"><option value="1">1</option><option value="1A">1A</option><option value="1B">1B</option><option value="1C">1C</option><option value="1D">1D</option><option value="1E" selected>1E</option><option value="1F">1F</option><option value="DAC">DAC</option><option value="plana">Precio fijo por kWh</option></select></label>
+        <label>HSP de tu ubicación (h/día)<input id="qhsp" type="number" step="0.1" min="1" max="9" value="6"></label>
+      </div>
+      <div class="q-row" id="qtar-row" hidden><label>Precio por kWh (MXN)<input id="qtar" type="number" step="0.1" min="0.5" value="2.5"></label></div>
+      <div class="q-out">
+        <div><i id="qpanel">Paneles</i><b id="qn">0</b></div><div><i>Potencia</i><b id="qkw">0</b><u>kWp</u></div><div><i>Ahorro anual aprox.</i><b id="qs">0</b></div><div><i>Equipos (precio tienda)</i><b id="qi">0</b></div>
+      </div>
+      <p class="q-pb">Retorno estimado: <b id="qpb">—</b> años</p>
+      <div class="q-sun" id="qsun" aria-hidden="true"></div>
+      <button type="button" class="btn primary" id="qgo">Afinar en el cotizador</button>
+    </div>
+  </div>
+</section>
+
+<section class="reading" id="lectura" aria-label="Cómo leer los números">
+  <div class="wrap">
+    <p class="lede"><b>Tres magnitudes explican casi todo lo que vas a ver.</b> Cada una tiene siempre su color: en el simulador, en los diagramas de circuito, en las fórmulas y en el PDF. En las gráficas del cotizador, el dorado es siempre la energía que viene del sol.</p>
+    <div class="vip">
+      <div class="v"><b>Voltaje (V)</b><p>La “presión” eléctrica que empuja las cargas. Se mide en volts. Los paneles en serie suman voltaje.</p></div>
+      <span class="op" aria-hidden="true">×</span>
+      <div class="i"><b>Corriente (I)</b><p>Cuántas cargas pasan por segundo. Se mide en amperes. Los paneles en paralelo suman corriente.</p></div>
+      <span class="op" aria-hidden="true">=</span>
+      <div class="p"><b>Potencia (P)</b><p>Lo que realmente trabaja: voltaje por corriente. Se mide en watts y, con el tiempo, en kWh.</p><span class="f">P = V × I</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contexto" class="ctx">
+  <div class="wrap">
+    <div class="ctx-grid">
+      <div class="ctx-copy">
+        <h2>Estamos en <span id="ctx-place">Culiacán, Sinaloa</span>. Aquí el sol trabaja casi todo el año.</h2>
+        <p>Sinaloa está en el grupo de estados con más horas solares pico del país: 6.0 al día en la tabla que usamos. Los veranos son largos y calurosos, así que el aire acondicionado suele ser el mayor consumo de una casa o un salón. Mucho consumo y mucho sol hacen que una instalación solar tenga bastante que aprovechar.</p>
+        <p>Esta página no está limitada a Sinaloa. Elige otro estado y todos los cálculos usan sus horas solares pico.</p>
+        <ol class="ctx-steps">
+          <li><b>Captura tu consumo</b><span>Equipos, potencia y horas de uso, o el consumo del recibo.</span></li>
+          <li><b>Elige equipos reales</b><span>Paneles, inversor y baterías de un catálogo con precio y fuente.</span></li>
+          <li><b>Descarga la propuesta</b><span>Un PDF con folio, presupuesto, cables, retorno y firma.</span></li>
+        </ol>
+      </div>
+      <div class="loc" id="loc">
+        <label class="loc-sel"><span>Ubicación del proyecto</span><select aria-label="Estado de la república"></select></label>
+        <ul class="loc-list" aria-label="Horas solares pico por estado"></ul>
+        <p class="loc-res" aria-live="polite"></p>
+        <p class="loc-src">Fuente: calcu.mx, con base en NASA POWER (promedio anual de las capitales, plano horizontal), consultada el 1 de diciembre de 2026. Son valores regionales: verifica tu sitio exacto en Global Solar Atlas o PVWatts. La latitud es la de la capital del estado y se usa para calcular la altura del sol en cada mes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cotizador-3d" class="v3s" aria-labelledby="v3s-t">
+  <div class="wrap v3s-grid">
+    <div class="v3s-copy">
+      <p class="eyebrow">Cotizador 3D</p>
+      <h2 id="v3s-t">Pon los paneles sobre tu techo y mira cuánto producen</h2>
+      <p>Elige casa, negocio, escuela o bodega, toca los lugares del techo para agregar o quitar paneles, gira la escena y mueve el sol por mes y hora. Cada panel cambia la producción, el presupuesto y los cálculos de los pasos siguientes.</p>
+      <ul class="v3s-list">
+        <li><b>Cuatro tipos de inmueble</b> y tres tamaños de techo: 12, 24 o 48 lugares.</li>
+        <li><b>El sol real de tu sitio:</b> la altura y la dirección salen de la latitud de tu estado, el mes y la hora.</li>
+        <li><b>Revisión en vivo</b> de que el arreglo sea compatible con el inversor.</li>
+      </ul>
+      <div class="v3s-act">
+        <a class="btn primary" href="#cotizador" data-open3d>Abrir el cotizador 3D</a>
+        <a class="btn ghost" href="#cotizador">Empezar por mis datos</a>
+      </div>
+    </div>
+    <a class="v3s-view" href="#cotizador" data-open3d aria-label="Abrir el cotizador 3D">
+      <img src="assets/cotizador-3d.jpg" width="880" height="528" loading="lazy" decoding="async" alt="Vista en 3D de una escuela con ocho paneles solares sobre el techo y el inversor marcado en la pared">
+      <span class="v3s-chip">Toca para abrir el techo en 3D</span>
+    </a>
+  </div>
+</section>
+
+<section id="cotizador" class="qt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Cotizador paso a paso</p>
+      <h2>Diseña y cotiza un sistema solar</h2>
+      <p>Siete pasos: tus datos y el consumo de 24 horas, paneles sobre tu techo en 3D, inversor, baterías, tarifa de CFE con análisis financiero, cables y protecciones, y una propuesta en PDF. Cargamos un ejemplo de aula para que pruebes de inmediato.</p>
+    </div>
+    <div id="app"><noscript><p class="note">El cotizador necesita JavaScript activado en tu navegador.</p></noscript></div>
+  </div>
+</section>
+
+<section id="catalogo" class="cat">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Catálogo real</p>
+      <h2>Equipos con precio y fuente</h2>
+      <p>Paneles: precio por pieza en Syscom (1 de diciembre de 2026): precio de la tarima sin IVA entre los módulos que trae. Inversores y baterías: PGI Energy (30 de noviembre de 2026). Todo en MXN. Lo que no se pudo confirmar en una ficha técnica aparece como <strong>no verificado</strong>. Puedes editar un precio y se guarda solo en este navegador. Las ilustraciones son esquemáticas, no fotos del producto.</p>
+    </div>
+    <div id="catalogo-lista"></div>
+  </div>
+</section>
+
+<section id="simulador" class="dark sim">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Simulador de celdas solares</p>
+      <h2>Mide una celda solar sin salir del navegador</h2>
+      <p>En el laboratorio medimos volts y amperes de una celda con un multímetro en tres posiciones: boca arriba, perpendicular y boca abajo. Este simulador reproduce ese experimento para que puedas comparar tus mediciones con un modelo de circuito.</p>
+    </div>
+
+    <div class="sim-grid">
+
+      <div>
+        <div class="panel">
+          <h3>Experimento</h3>
+          <div class="lab" id="lab-pos">Posición de la celda</div>
+          <div class="seg" role="group" aria-labelledby="lab-pos">
+            <button type="button" data-beta="0" aria-pressed="false">Boca arriba</button>
+            <button type="button" data-beta="perp" aria-pressed="true">Perpendicular al sol</button>
+            <button type="button" data-beta="180" aria-pressed="false">Boca abajo</button>
+          </div>
+          <label for="beta">Inclinación del panel: <span class="val" id="beta-v">20°</span></label>
+          <input type="range" id="beta" min="0" max="180" step="1" value="20">
+          <label for="elev">Altura del sol sobre el horizonte: <span class="val" id="elev-v">70°</span></label>
+          <input type="range" id="elev" min="10" max="90" step="1" value="70">
+          <div class="diagram">
+            <svg viewBox="0 0 220 165" role="img" aria-label="La luz llega desde arriba; la celda gira según la inclinación elegida" id="diag">
+              <circle id="sun" cx="137" cy="27" r="12" fill="#D4AF37"/>
+              <g id="rays" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+              <line x1="20" y1="152" x2="200" y2="152" stroke="#14339A" stroke-opacity=".45" stroke-width="3"/>
+              <g id="cellg" transform="translate(110 100) rotate(0)">
+                <rect x="-40" y="-6" width="80" height="12" rx="2" fill="#14339A"/>
+                <rect x="-40" y="-10" width="80" height="4" fill="#3F67E3"/>
+                <g stroke="#14339A" stroke-width="1.5"><line x1="-20" y1="-10" x2="-20" y2="-6"/><line x1="0" y1="-10" x2="0" y2="-6"/><line x1="20" y1="-10" x2="20" y2="-6"/></g>
+              </g>
+              <text x="110" y="162" text-anchor="middle" font-size="9.5" fill="#4A5780" font-family="Plus Jakarta Sans, Inter, sans-serif">franja azul claro = cara activa</text>
+            </svg>
+          </div>
+          <label for="light">Intensidad de la luz: <span class="val" id="light-v">100 %</span></label>
+          <input type="range" id="light" min="0" max="100" step="1" value="100">
+          <p class="small">100 % es la luz con el panel perpendicular al sol. Bájala si el cielo estaba nublado.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Tu celda</h3>
+          <div class="two-in">
+            <div><label for="voc" style="margin-top:0">Voc perpendicular al sol (V)</label><input type="number" id="voc" min="0.1" step="0.01" value="20.03"></div>
+            <div><label for="isc" style="margin-top:0">Isc perpendicular al sol (A)</label><input type="number" id="isc" min="0.001" step="0.001" value="0.023"></div>
+          </div>
+          <p class="small">Precargados con las mediciones del laboratorio en posición perpendicular al sol (20.03 V y 0.023 A). Cámbialos si repites la medición.</p>
+          <details class="adv">
+            <summary>Resistencias internas de la celda (avanzado)</summary>
+            <label for="rs">Resistencia en serie Rs: <span class="val" id="rs-v">10 Ω</span></label>
+            <input type="range" id="rs" min="-1" max="2.5" step="0.05" value="1">
+            <label for="rsh">Resistencia de fuga Rsh: <span class="val" id="rsh-v">∞ (sin fugas)</span></label>
+            <input type="range" id="rsh" min="3" max="7" step="0.05" value="7">
+            <p class="small">Rs son las pérdidas en contactos y capas; baja el factor de llenado. Rsh son las fugas por los bordes de la celda; con luz débil roban corriente. El valor sin fugas (extremo derecho) es el que calibra bien el voltaje medido boca abajo.</p>
+          </details>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>Multímetro</h3>
+          <div class="lab" id="lab-mode">¿Qué mides?</div>
+          <div class="seg" role="group" aria-labelledby="lab-mode">
+            <button type="button" data-mode="volts" aria-pressed="false">Volts (circuito abierto)</button>
+            <button type="button" data-mode="amperes" aria-pressed="false">Amperes (en corto)</button>
+            <button type="button" data-mode="carga" aria-pressed="true">Con carga</button>
+          </div>
+          <div id="rbox">
+            <label for="rl">Resistencia de carga: <span class="val" id="rl-v">31.6 Ω</span></label>
+            <div class="rl-wrap">
+              <input type="range" id="rl" min="0" max="5" step="0.01" value="2.9" aria-describedby="rmpp-help">
+              <div class="rmark" id="rmark" style="display:none"><i aria-hidden="true"></i><span id="rmark-lab"></span></div>
+            </div>
+            <button type="button" class="btn line sm3" id="rl-mpp"><span>Poner la carga de máxima potencia (<span id="rmpp-txt">—</span>)</span></button>
+            <p class="small" id="rmpp-help">La marca dorada bajo el control es la resistencia que toma la potencia máxima de la celda: R = Vmp / Imp. Ahí la carga es igual a la resistencia de Thevenin de la celda.</p>
+          </div>
+          <p class="small" id="modenote" aria-live="polite"></p>
+
+          <div class="readouts" style="margin-top:16px" aria-live="polite">
+            <div class="ro" id="ro-v"><div class="l">Voltaje (V)</div><div class="v"><span id="o-v">0.00</span><span class="u">V</span></div></div>
+            <div class="ro" id="ro-i"><div class="l">Corriente (I)</div><div class="v"><span id="o-i">0.000</span><span class="u">A</span></div><div class="s" id="o-ma"></div></div>
+            <div class="ro" id="ro-p"><div class="l">Potencia (P = V·I)</div><div class="v"><span id="o-p">0.000</span><span class="u">W</span></div></div>
+          </div>
+          <p class="small" id="summary"></p>
+
+          <div class="chart">
+            <svg id="chart" viewBox="0 0 600 360" role="img" aria-label="Curvas de corriente y potencia contra voltaje de la celda"></svg>
+            <div class="legend">
+              <span><i></i>Corriente (A)</span>
+              <span><i class="p"></i>Potencia (W)</span>
+              <span id="lg-load"><i class="ld"></i>Recta de la carga (V = I·R)</span>
+            </div>
+          </div>
+
+          <details>
+            <summary>Cómo calcula el simulador</summary>
+            <ul>
+              <li>El sol llega con una altura e sobre el horizonte; el panel se inclina β hacia él (0° boca arriba, 180° boca abajo). El ángulo entre la luz y la normal del panel es θ = β − (90° − e), así que perpendicular al sol es β = 90° − e.</li>
+              <li>Luz efectiva = [(1 − d)·máx(0, cos θ) + d·(1 + cos β)/2] normalizada para que perpendicular al sol sea 100 %, con luz difusa d = 20 %. Se suma una luz residual de 0.005 % que llega al respaldo del panel (ajustada con el voltaje medido boca abajo).</li>
+              <li>Celda de un diodo: la fotocorriente Iph es proporcional a la luz efectiva; a = 1.3·Ns·25.85 mV con Ns ≈ Voc/0.6 celdas en serie, e I₀ se calcula para que I = 0 en Voc con luz completa.</li>
+              <li>Para medir volts, el multímetro no deja pasar corriente (circuito abierto, I = 0). Para medir amperes cierra el circuito (V ≈ 0).</li>
+              <li>Con carga, el punto de operación es donde la curva de la celda cruza V = I·R. La potencia es P = V·I.</li>
+              <li>El modelo completo es I = Iph − I₀·(e<sup>(V + I·Rs)/a</sup> − 1) − (V + I·Rs)/Rsh: la fuente de corriente Iph, el diodo, la resistencia en serie Rs y la de fuga Rsh. El circuito se dibuja más abajo.</li><li>Los equivalentes de Thevenin y Norton se obtienen de la pendiente de la curva en el punto de operación: Rth = −dV/dI y Vth = V + I·Rth. En el punto de máxima potencia, Rth = Vmp/Imp.</li><li>No incluye temperatura. La iluminación parcial (sombras) se prueba con la hipótesis de la nota del experimento boca abajo.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="panel" style="margin-top:20px">
+      <h3>Circuito equivalente de la celda</h3>
+      <div class="eq-grid">
+        <figure class="fig-eq">
+          <svg id="eqc" viewBox="0 0 470 200" role="img" aria-labelledby="eqc-desc"></svg>
+          <figcaption id="eqc-desc"></figcaption>
+        </figure>
+        <div class="eq-text">
+          <p>Una celda real se modela con cuatro elementos:</p>
+          <ul>
+            <li><strong>Fuente de corriente Iph.</strong> La luz genera pares electrón-hueco; a más luz, más corriente.</li>
+            <li><strong>Diodo.</strong> La unión p-n deja pasar corriente en un solo sentido y da a la curva su rodilla.</li>
+            <li><strong>Rs en serie.</strong> Contactos, dedos metálicos y capas delgadas; restan voltaje cuando circula corriente.</li>
+            <li><strong>Rsh en paralelo.</strong> Fugas por los bordes; desvían corriente cuando la luz es débil.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="margin-top:26px">Equivalente de Thevenin y de Norton</h3>
+      <p class="small" style="margin-top:0">Visto desde la carga, cualquier circuito lineal es una fuente de voltaje en serie con una resistencia (Thevenin) o una fuente de corriente en paralelo con la misma resistencia (Norton). La celda no es lineal, así que se linealiza en un punto de la curva.</p>
+      <div class="seg" role="group" aria-label="Punto de linealización">
+        <button type="button" data-th="mpp" aria-pressed="true">En máxima potencia</button>
+        <button type="button" data-th="op" aria-pressed="false">En mi punto de operación</button>
+      </div>
+      <div class="th-grid">
+        <figure class="fig-eq"><svg id="thv-a" viewBox="0 0 340 190" role="img" aria-label="Equivalente de Thevenin: fuente Vth en serie con Rth y la carga"></svg><figcaption>Thevenin: Vth en serie con Rth</figcaption></figure>
+        <figure class="fig-eq"><svg id="thv-b" viewBox="0 0 300 190" role="img" aria-label="Equivalente de Norton: fuente IN en paralelo con RN y la carga"></svg><figcaption>Norton: IN en paralelo con RN</figcaption></figure>
+      </div>
+      <table class="thv"><tbody id="thv-tbl"></tbody></table>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h3>Tus mediciones contra el modelo</h3>
+      <p class="small" style="margin:0 0 8px">Escribe lo que midiste en el laboratorio (volts en circuito abierto y amperes en corto) y compara con lo que predice el simulador para cada posición.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Posición</th><th>Luz efectiva</th><th>Voc simulado</th><th>Isc simulada</th><th>Mi medición (V)</th><th>Mi medición (A)</th><th>Dif. V</th><th>Dif. A</th></tr></thead>
+          <tbody id="cmp"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px">
+        <button type="button" class="btn primary sm" id="calib">Calibrar con mi medición perpendicular al sol</button>
+        <span class="small" id="calib-msg" style="margin:0" aria-live="polite"></span>
+      </div>
+      <p class="small">La calibración usa tu medición perpendicular al sol como referencia de plena luz. Las otras dos posiciones sirven para comprobar si el modelo explica lo que mediste.</p>
+      <aside class="finding" id="finding" aria-live="polite" hidden>
+        <h4>Hallazgo del experimento: boca abajo</h4>
+        <div id="finding-body"></div>
+        <button type="button" class="btn line sm3" id="hyp-btn" aria-pressed="false">Probar la hipótesis en el simulador</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="fotovoltaico" class="pv">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Fundamento físico</p>
+      <h2>Cómo una celda solar convierte luz en electricidad</h2>
+      <p>Una celda solar no almacena energía ni usa el calor del sol. Usa la energía de la luz misma para mover cargas eléctricas. Ese fenómeno se llama <strong>efecto fotovoltaico</strong> y lo observó por primera vez Edmond Becquerel en 1839.</p>
+    </div>
+
+    <div class="pv-grid">
+      <figure class="pv-fig">
+        <svg viewBox="0 0 560 400" role="img" aria-labelledby="pvt pvd">
+          <title id="pvt">Corte de una celda solar de silicio</title>
+          <desc id="pvd">La luz llega a la celda y genera un par electrón-hueco cerca de la unión p-n. El campo eléctrico empuja los electrones hacia la capa n y los huecos hacia la capa p. Los electrones salen por el contacto frontal, pasan por una carga y regresan por el contacto trasero.</desc>
+          <defs>
+            <marker id="ahD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0A1850"/></marker>
+            <marker id="ahL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#F5F8FE"/></marker>
+            <marker id="ahO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#D4AF37"/></marker>
+          </defs>
+
+          <text x="270" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#14339A">Luz: fotones</text>
+          <g stroke="#D4AF37" stroke-width="4" stroke-linecap="round" fill="none">
+            <line x1="130" y1="34" x2="130" y2="118" marker-end="url(#ahO)"/>
+            <line x1="270" y1="34" x2="270" y2="118" marker-end="url(#ahO)"/>
+            <line x1="340" y1="34" x2="340" y2="118" marker-end="url(#ahO)"/>
+          </g>
+
+          <rect x="60" y="106" width="16" height="18" fill="#0A1850"/>
+          <rect x="196" y="106" width="16" height="18" fill="#0A1850"/>
+          <rect x="306" y="106" width="16" height="18" fill="#0A1850"/>
+          <rect x="60" y="106" width="262" height="5" fill="#0A1850"/>
+          <text x="455" y="98" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0A1850">Contacto frontal</text>
+
+          <rect x="40" y="124" width="400" height="20" fill="#E3ECFB" stroke="#B8CCF3" stroke-width="1.5"/>
+          <text x="52" y="138.5" font-size="12" fill="#14339A">Vidrio y capa antirreflejo</text>
+
+          <rect x="40" y="144" width="400" height="56" fill="#1D41C4"/>
+          <text x="52" y="178" font-size="12.5" font-weight="600" fill="#FFFFFF">Tipo n · sobran electrones</text>
+
+          <rect x="40" y="200" width="400" height="100" fill="#14339A"/>
+          <text x="52" y="226" font-size="12.5" fill="#F5F8FE">campo eléctrico interno ↓</text>
+          <text x="52" y="276" font-size="12.5" font-weight="600" fill="#F5F8FE">Tipo p · faltan electrones (huecos)</text>
+
+          <line x1="40" y1="200" x2="440" y2="200" stroke="#B8CCF3" stroke-width="3" stroke-dasharray="7 5"/>
+          <text x="448" y="190" font-size="12.5" font-weight="600" fill="#14339A">unión</text>
+          <text x="448" y="206" font-size="12.5" font-weight="600" fill="#14339A">p-n</text>
+
+          <rect x="40" y="300" width="400" height="16" fill="#0A1850"/>
+          <text x="52" y="336" font-size="12.5" font-weight="600" fill="#0A1850">Contacto trasero</text>
+
+          <line x1="270" y1="144" x2="270" y2="192" stroke="#D4AF37" stroke-width="3" stroke-dasharray="4 4"/>
+          <circle cx="270" cy="200" r="9" fill="#D4AF37" stroke="#0A1850" stroke-width="2"/>
+          <line x1="264" y1="193" x2="249" y2="181" stroke="#0A1850" stroke-width="2.5" marker-end="url(#ahD)"/>
+          <circle cx="240" cy="171" r="10" fill="#FFFFFF" stroke="#0A1850" stroke-width="2"/>
+          <text x="240" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#0A1850">−</text>
+          <line x1="277" y1="207" x2="295" y2="222" stroke="#F5F8FE" stroke-width="2.5" marker-end="url(#ahL)"/>
+          <circle cx="304" cy="231" r="10" fill="#F5F8FE" stroke="#14339A" stroke-width="2"/>
+          <text x="304" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#14339A">+</text>
+
+          <path d="M322 108H520V308H440" fill="none" stroke="#0A1850" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="520" cy="208" r="19" fill="#F5F8FE" stroke="#0A1850" stroke-width="3"/>
+          <path d="M507 195l26 26M533 195l-26 26" stroke="#0A1850" stroke-width="2.5"/>
+          <text x="520" y="250" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0A1850">Carga</text>
+          <polygon points="460,103 474,110 460,117" fill="#D4AF37"/>
+          <polygon points="513,148 520,162 527,148" fill="#D4AF37"/>
+          <polygon points="480,301 466,308 480,315" fill="#D4AF37"/>
+
+          <g font-size="12.5" fill="#0A1850">
+            <circle cx="62" cy="372" r="8" fill="#FFFFFF" stroke="#0A1850" stroke-width="2"/><text x="76" y="377">Electrón (e⁻)</text>
+            <circle cx="206" cy="372" r="8" fill="#F5F8FE" stroke="#14339A" stroke-width="2"/><text x="220" y="377">Hueco (h⁺)</text>
+            <polygon points="340,365 354,372 340,379" fill="#D4AF37"/><text x="362" y="377">Flujo de electrones</text>
+          </g>
+        </svg>
+        <figcaption>Corte simplificado de una celda de silicio. El sentido convencional de la corriente es el contrario al de los electrones.</figcaption>
+      </figure>
+
+      <ol class="pv-steps">
+        <li><span class="n">1</span><div><h3>Llega la luz</h3><p>La luz viaja en paquetes de energía llamados fotones. Cada uno trae una energía que depende de su color.</p></div></li>
+        <li><span class="n">2</span><div><h3>Se liberan cargas</h3><p>Si un fotón tiene energía suficiente (más de unos 1.1 eV en el silicio), arranca un electrón de su átomo y deja un hueco, un lugar vacío con carga positiva.</p></div></li>
+        <li><span class="n">3</span><div><h3>La unión p-n las separa</h3><p>Donde se juntan el silicio tipo n y el tipo p hay un campo eléctrico interno. Empuja los electrones hacia el lado n y los huecos hacia el lado p, para que no se recombinen.</p></div></li>
+        <li><span class="n">4</span><div><h3>Circula la corriente</h3><p>Al conectar una carga, los electrones salen por el contacto frontal, hacen su trabajo en la carga y regresan por el contacto trasero. Esa es la corriente que mide el multímetro.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="head" style="margin:56px 0 28px">
+      <p class="eyebrow">Para leer las mediciones</p>
+      <h2 style="font-size:clamp(28px,4vw,40px)">Qué significan los números de una celda</h2>
+    </div>
+    <div class="grid">
+      <article class="card"><h3>Voltaje en circuito abierto (Voc)</h3><p>Es el voltaje máximo, con el multímetro midiendo volts y sin que salga corriente. Una celda de silicio da cerca de 0.6 V. Depende poco de la luz y <strong>baja cuando la celda se calienta</strong>.</p></article>
+      <article class="card"><h3>Corriente de corto circuito (Isc)</h3><p>Es la corriente máxima, cuando los terminales se unen con una resistencia casi nula y el voltaje es cero. Es <strong>proporcional a la luz</strong> que recibe la celda.</p></article>
+      <article class="card"><h3>Potencia máxima</h3><p>Con carga, P = V · I. En los extremos la potencia es cero (I = 0 en Voc y V = 0 en Isc), y el máximo queda en el “codo” de la curva. El factor de llenado FF = Pmáx / (Voc · Isc) suele estar entre 0.7 y 0.8.</p></article>
+      <article class="card"><h3>De celda a panel</h3><p>En serie se suman los voltajes y en paralelo las corrientes. Un panel con unos 20 V de Voc equivale, de forma aproximada, a 33 o 36 celdas de 0.6 V conectadas en serie.</p></article>
+    </div>
+
+    <div class="pv-lab">
+      <h3>Por qué importa la posición del panel</h3>
+      <p>La luz que recibe la celda es proporcional al coseno del ángulo entre los rayos y la normal del panel (cos θ). Por eso las tres posiciones del laboratorio dan resultados distintos:</p>
+      <ul class="list">
+        <li><strong>Perpendicular al sol:</strong> los rayos llegan de frente, θ = 0° y la celda recibe la máxima luz.</li>
+        <li><strong>Boca arriba:</strong> los rayos llegan inclinados, así que llega menos luz por cada centímetro cuadrado. Cuanto más bajo está el sol, mayor es la diferencia.</li>
+        <li><strong>Boca abajo:</strong> el respaldo es opaco y casi no llega luz. La corriente debería caer casi a cero, mientras que el voltaje baja solo de forma logarítmica.</li>
+      </ul>
+      <p style="margin-top:14px">Compara estas predicciones con tus mediciones en la tabla del simulador.</p>
+      <a class="btn primary" href="#simulador" style="margin-top:6px">Probarlo en el simulador</a>
+    </div>
+  </div>
+</section>
+
+<section id="circuitos" class="dark">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">El fundamento</p>
+      <h2>Análisis de circuitos detrás de cada número</h2>
+      <p>Las cifras de la cotización salen de principios de circuitos que se pueden revisar y comprobar a mano.</p>
+    </div>
+    <div class="formulas">
+      <div class="formula"><div class="eq"><span class="p">E</span> = <span class="p">P</span> · t</div><h3>kW vs. kWh</h3><p>La potencia es la demanda en un instante; la energía es lo que se consume y se paga con el tiempo.</p></div>
+      <div class="formula"><div class="eq"><span class="p">P</span> = <span class="v">V</span> · <span class="i">I</span></div><h3>Potencia eléctrica</h3><p>Relaciona tensión y corriente para verificar que cada equipo trabaja dentro de sus límites.</p></div>
+      <div class="formula"><div class="eq"><span class="v">V</span> = <span class="i">I</span> · R</div><h3>Ley de Ohm</h3><p>Base del análisis del arreglo y de las caídas de tensión en el sistema.</p></div>
+      <div class="formula"><div class="eq txt">Serie · Paralelo</div><h3>Configuración del arreglo</h3><p>En serie se suman las tensiones; en paralelo se suman las corrientes. De ahí sale la compatibilidad con el inversor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="memoria" class="mem">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Memoria de cálculo</p>
+      <h2>Así salen los números, paso a paso</h2>
+      <p>Esta sección usa los datos de tu cotización actual. Cada bloque muestra la fórmula, los valores que entran y el resultado, para que se pueda revisar con una calculadora. Si cambias algo en el cotizador, se actualiza.</p>
+    </div>
+    <div id="memoria-body"><p class="note2">Cargando el cálculo…</p></div>
+  </div>
+</section>
+</main>
+
+<div id="v3park" hidden>
+  <div class="v3" id="v3">
+    <div class="v3-stage">
+      <canvas id="v3cv" tabindex="0" role="img" aria-label="Casa en 3D con paneles solares"></canvas>
+      <div class="v3-hint" aria-hidden="true">Arrastra para girar · rueda para acercar · toca un lugar punteado</div>
+      <div class="v3-zoom"><button type="button" data-v3="zin" aria-label="Acercar">+</button><button type="button" data-v3="zout" aria-label="Alejar">−</button></div>
+    </div>
+    <div class="v3-side">
+      <div class="v3-grp"><span class="v3-lab">¿Qué vas a cotizar?</span>
+        <div class="v3-seg" role="group" aria-label="Tipo de inmueble"><button type="button" data-type="casa" aria-pressed="true">Casa</button><button type="button" data-type="negocio" aria-pressed="false">Negocio</button><button type="button" data-type="escuela" aria-pressed="false">Escuela</button><button type="button" data-type="bodega" aria-pressed="false">Bodega</button></div></div>
+      <div class="v3-grp"><span class="v3-lab">Tamaño del techo</span>
+        <div class="v3-seg" role="group" aria-label="Tamaño del techo"><button type="button" data-size="s" aria-pressed="false">Pequeño · 12</button><button type="button" data-size="m" aria-pressed="true">Mediano · 24</button><button type="button" data-size="l" aria-pressed="false">Grande · 48</button></div></div>
+      <div class="v3-grp"><span class="v3-lab">Paneles en el techo <small>(caben <b id="v3cap">24</b>; necesitas <b id="v3need">—</b>)</small></span>
+        <div class="v3-step"><button type="button" data-v3="minus" aria-label="Quitar un panel">−</button><input id="v3n" type="number" min="0" step="1" value="0" aria-label="Número de paneles"><button type="button" data-v3="plus" aria-label="Agregar un panel">+</button></div>
+        <div class="v3-row"><button type="button" class="btn line" data-v3="need">Los que necesito</button><button type="button" class="btn line" data-v3="fill">Llenar techo</button><button type="button" class="btn line" data-v3="clear">Vaciar</button></div></div>
+      <div class="v3-grp"><label class="v3-lab" for="v3tilt"><span id="v3tiltlab">Inclinación del techo</span>: <b id="v3tiltv">20°</b></label><input id="v3tilt" type="range" min="5" max="40" step="1" value="20"><small>Cambia la producción: el cálculo usa esta inclinación y la orientación sur.</small></div>
+      <div class="v3-grp"><label class="v3-lab" for="v3day">Mes del sol</label><select id="v3day" class="v3-sel"></select>
+        <label class="v3-lab" for="v3hr" style="margin-top:10px">Hora solar: <b id="v3hrv">12:00 h</b></label><div class="v3-row"><input id="v3hr" type="range" min="6" max="18" step="0.05" value="12"><button type="button" class="btn line" data-v3="play" aria-pressed="false">Día completo</button></div>
+        <small id="v3sunv" aria-live="polite"></small><small>La posición del sol se calcula con la latitud de tu estado y el mes elegido.</small></div>
+      <div class="v3-row"><button type="button" class="btn line" data-v3="strings" aria-pressed="false">Ver strings</button><button type="button" class="btn line" data-v3="auto" aria-pressed="true">Girar solo</button></div>
+      <div id="v3out" class="v3-out" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="pill">A01744281</span>
+    <p class="f-brand"><svg width="44" height="44" role="img" aria-label="Logo de Solvia"><use href="#logo"/></svg><span><strong>Solvia</strong> · Celdas solares</span></p>
+    <p>Proyecto final de TE1020 · Análisis de Circuitos Eléctricos</p>
+    <p>Alineado con el ODS 7 (Energía asequible y no contaminante) y el ODS 12 (Producción y consumo responsables).</p>
+  </div>
+</footer>
+
+<div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+<script src="data/catalog.js"></script>
+<script src="data/states.js"></script>
+<script src="data/tariffs.js"></script>
+<script src="data/cables.js"></script>
+<script src="js/engine/core.js"></script>
+<script src="js/engine/solar.js"></script>
+<script src="js/engine/pv.js"></script>
+<script src="js/engine/loads.js"></script>
+<script src="js/engine/battery.js"></script>
+<script src="js/engine/billing.js"></script>
+<script src="js/engine/dispatch.js"></script>
+<script src="js/engine/finance.js"></script>
+<script src="js/engine/wiring.js"></script>
+<script src="js/engine/compute.js"></script>
+<script src="js/example.js"></script>
+<script src="js/ui/util.js"></script>
+<script src="js/ui/state.js"></script>
+<script src="js/ui/charts.js"></script>
+<script src="js/ui/steps.js"></script>
+<script src="js/pdf/fonts.js"></script>
+<script src="js/pdf/pdf.js"></script>
+<script src="js/pdf/report.js"></script>
+<script src="js/ui/catalog.js"></script>
+<script src="js/ui/loc.js"></script>
+<script src="js/ui/wizard.js"></script>
+<script src="js/ui/quick.js"></script>
+<script src="js/ui/memoria.js"></script>
+<script src="js/view3d/view3d.js"></script>
+<script src="js/sim/cell.js"></script>
+<script src="js/sim/sim-ui.js"></script>
+<script src="js/fx/menu.js"></script>
+<script src="js/fx/sunfield.js"></script>
+<script src="js/fx/progress.js"></script>
+<script src="js/fx/intro.js"></script>
+<a class="fab" id="fab" href="#simulador" aria-label="Ir al simulador de celdas solares">
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#D4AF37"/><polygon points="14.5,3 7,14 12,14 10.5,23 19,11.5 13.5,11.5" fill="#14339A"/></svg>
+  <span>Simulador de celdas</span>
+</a>
+</body>
+</html>

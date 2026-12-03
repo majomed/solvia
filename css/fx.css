@@ -1,0 +1,4 @@
+/* Barra de progreso y destellos. */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--rule);z-index:60;transition:width .1s;border-radius:0 4px 4px 0}
+.tile.flash{animation:tileflash .6s}
+@keyframes tileflash{30%{background:var(--gold);color:var(--night)}}

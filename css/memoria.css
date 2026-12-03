@@ -1,0 +1,17 @@
+/* Memoria de cálculo: cada número clave con su fórmula y sus valores. */
+.mem{background:var(--canvas-2)}
+.mem .head p{max-width:64ch}
+.mem-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.mem-card{background:#fff;border-radius:var(--r4);padding:30px 32px;box-shadow:var(--sh-1)}
+.mem-card h3{font-size:21px;margin:0 0 16px;display:flex;align-items:center;gap:14px;line-height:1.15}
+.mem-n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:600 17px/1 var(--display)}
+.mem-grid>.mem-card:nth-child(4n) .mem-n{background:var(--gold);color:var(--night)}
+.mem-steps{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.mem-steps li{font-size:15.5px;line-height:1.55;padding:9px 0 9px 18px;border-left:3px solid var(--blue-soft);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+
+.mem-r{margin:18px 0 0;padding:14px 20px;background:var(--deep);color:#fff;border-radius:var(--r2);font:600 18px/1.35 var(--display);letter-spacing:-.03em;font-feature-settings:"lnum","tnum"}
+.mem-r b{color:var(--gold);font-weight:600}
+.mem-note{margin:12px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.mem-end{margin:24px 0 0;font-size:15px;color:var(--ink-2)}
+.mem-end code{background:#fff;border-radius:8px;padding:3px 8px;font:700 .95em var(--sans);color:var(--night)}
+@media(max-width:700px){.mem-card{padding:22px}}

@@ -1,0 +1,28 @@
+/* Encabezado: una píldora flotante. Con menos de 1180 px la navegación pasa a un menú hamburguesa. */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:12px 14px 0;pointer-events:none}
+.bar{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;height:66px;margin:0 auto;padding:0 10px 0 20px;border-radius:var(--pill);background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 36px -16px rgba(10,24,80,.5)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand span{font:600 23px/1 var(--display);letter-spacing:-.025em;color:var(--night)}
+nav{display:flex;align-items:center;gap:2px}
+nav a{white-space:nowrap;font:600 15px var(--sans);text-decoration:none;color:var(--ink-2);padding:9px 13px;border-radius:var(--pill);transition:background .2s,color .2s}
+nav a:hover{background:var(--blue-soft);color:var(--blue)}
+nav a[aria-current="page"]{background:var(--night);color:#fff}
+nav a.nav-cta{margin-left:8px;padding:11px 22px;background:var(--gold);color:var(--night);font-weight:700}
+nav a.nav-cta:hover{background:var(--night);color:#fff}
+nav a:focus-visible,.brand:focus-visible,.menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:48px;min-width:48px;padding:0 18px;border-radius:var(--pill);border:0;background:var(--night);color:#fff;font:700 15px var(--sans);cursor:pointer}
+.menu-btn:hover{background:var(--blue)}
+.menu-ico{position:relative;display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+.menu-ico::before,.menu-ico::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,top .25s}
+.menu-ico::before{top:-6px}.menu-ico::after{top:6px}
+.menu-btn[aria-expanded="true"] .menu-ico{background:transparent}
+.menu-btn[aria-expanded="true"] .menu-ico::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .menu-ico::after{top:0;transform:rotate(-45deg)}
+@media(max-width:1180px){
+  .menu-btn{display:inline-flex}
+  nav{position:absolute;left:0;right:0;top:calc(100% + 10px);display:none;flex-direction:column;align-items:stretch;gap:2px;padding:12px;border-radius:var(--r4);background:#fff;box-shadow:0 30px 60px -20px rgba(10,24,80,.55);max-height:calc(100vh - 110px);overflow-y:auto}
+  nav.open{display:flex}
+  nav a{display:flex;align-items:center;min-height:52px;font-size:17px;padding:0 20px}
+  nav a.nav-cta{margin:6px 0 0;justify-content:center}
+}
+@media(max-width:380px){.brand span{font-size:20px}.menu-btn span.txt{display:none}.menu-btn{padding:0 14px}}

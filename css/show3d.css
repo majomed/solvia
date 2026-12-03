@@ -1,0 +1,22 @@
+/* Cotizador 3D en la página principal: qué hace y un acceso directo al techo en 3D (paso 2 del cotizador). */
+.v3s{background:var(--canvas)}
+.v3s-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:64px;align-items:center}
+.v3s h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;max-width:17ch;margin-bottom:20px}
+.v3s-copy>p{max-width:56ch;margin:0 0 14px;color:var(--ink-2)}
+.v3s-copy>p.eyebrow{max-width:none;margin:0 0 18px;color:var(--blue)}
+.v3s-list{list-style:none;margin:24px 0 32px;padding:0;display:grid;gap:14px}
+.v3s-list li{position:relative;padding-left:40px;color:var(--ink-2);font-size:16.5px}
+.v3s-list li::before{content:"";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D41C4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.v3s-list b{color:var(--ink);font-weight:700}
+.v3s-act{display:flex;flex-wrap:wrap;gap:12px}
+.v3s-view{position:relative;display:block;overflow:hidden;border-radius:var(--r4);background:var(--blue-soft);box-shadow:var(--sh-2);outline-offset:4px}
+.v3s-view img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.v3s-view:hover img{transform:scale(1.03)}
+.v3s-view:focus-visible{outline:3px solid var(--blue)}
+.v3s-chip{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 20px 8px 14px;border-radius:var(--pill);background:#fff;color:var(--night);font:700 15px/1.2 var(--sans);box-shadow:0 10px 24px -10px rgba(10,24,80,.55)}
+.v3s-chip::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+#v3slot{scroll-margin-top:96px}
+@media(max-width:700px){.v3s-chip{right:10px;top:10px;min-height:36px;padding:6px 14px 6px 11px;font-size:13.5px}.v3s-chip::before{width:10px;height:10px}}
+@media(max-width:900px){.v3s-grid{grid-template-columns:minmax(0,1fr);gap:36px}.v3s h2{max-width:22ch}}
+@media(prefers-reduced-motion:reduce){.v3s-view img{transition:none}.v3s-view:hover img{transform:none}}
+@media print{.v3s{display:none}}

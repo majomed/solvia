@@ -1,0 +1,40 @@
+/* Impresión: en el cotizador se imprime solo la hoja de la cotización; en las demás páginas, el contenido sin navegación. */
+.print-sheet{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html,body{background:#fff!important;color:#000!important;font-size:11.5pt}
+  header,nav,.fab,.progress,.intro,.menu-btn,footer .pill,.no-print,button{display:none!important}
+  body.has-sheet>*:not(.print-sheet):not(script){display:none!important}
+  body.has-sheet .print-sheet{display:block!important}
+  section{padding:10pt 0!important;break-inside:auto}
+  h1,h2,h3,h4{break-after:avoid;color:#14339A!important}
+  table,.card,.step,figure,.ps-box{break-inside:avoid}
+  a{color:#000!important;text-decoration:none!important}
+  .dark,.hero,.v3sec{background:#fff!important;color:#000!important}
+  /* Los fondos oscuros y de color no se imprimen por defecto: se pasan a papel blanco con texto oscuro para que nada quede en blanco sobre blanco */
+  .sunfield{display:none!important}
+  .hero::before,.hero::after,.about-hero::before,.about-hero::after,footer::before,.quick::before{display:none!important}
+  .hero,.about-hero,#circuitos,.dark,.v3sec,footer{background:#fff!important;color:#000!important;margin:0!important;border-radius:0!important}
+  .hero h1,.about-hero h1,.hero .tag,.about-hero .tag,.hero p.lead,.about-hero p,.about-hero .lead,#circuitos,#circuitos *,.v3sec .head,.v3sec .head *,footer *{color:#14339A!important}
+  .side,.pdfbar,.tile.hot,.mem-r,.ro.hot,.vip>div,.vip .f,.vip .op,.formula,.doc{background:#fff!important;color:#14339A!important;border:1pt solid #14339A!important;box-shadow:none!important}
+  .side *,.pdfbar *,.tile.hot *,.ro.hot *,.vip>div *,.mem-r *{color:#14339A!important}
+  .vip>div::before{display:none!important}
+  .eyebrow{background:none!important;color:#1D41C4!important;padding:0!important}
+  .eyebrow::before{display:none}
+  .hero .btn,.about-hero .btn{border:1pt solid #14339A!important;color:#14339A!important;background:#fff!important}
+  #v3slot .v3{background:#fff!important;color:#000!important}
+  .print-sheet h1{font-size:20pt;margin:0 0 4pt}
+  .print-sheet h2{font-size:13pt;margin:14pt 0 5pt;padding-bottom:3pt;border-bottom:2pt solid #1D41C4}
+  .print-sheet table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  .print-sheet th{text-align:left;border-bottom:1.5pt solid #14339A;padding:3pt 4pt;font-size:8.5pt;text-transform:uppercase}
+  .print-sheet td{border-bottom:.5pt dashed #4A5780;padding:3pt 4pt;vertical-align:top}
+  .print-sheet td.r,.print-sheet th.r{text-align:right}
+  .print-sheet .ps-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6pt;margin:6pt 0}
+  .print-sheet .ps-kpi div{border:1pt solid #4A5780;border-radius:4pt;padding:5pt 7pt}
+  .print-sheet .ps-kpi small{display:block;font-size:8pt;text-transform:uppercase;color:#4A5780}
+  .print-sheet .ps-kpi b{font-size:14pt;color:#14339A}
+  .print-sheet .ps-sign{display:grid;grid-template-columns:1fr 1fr;gap:30pt;margin-top:36pt}
+  .print-sheet .ps-sign div{border-top:1pt solid #000;padding-top:4pt;font-size:9pt;text-align:center}
+  .print-sheet .ps-note{font-size:8.5pt;color:#444;margin-top:10pt}
+}

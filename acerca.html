@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1850">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<title>Acerca del proyecto · Solvia</title>
+<meta name="description" content="La situación-problema, la solución, la ruta de trabajo y el entregable del proyecto final de TE1020: un cotizador solar con cálculos revisables.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Solvia">
+<meta property="og:title" content="Acerca del proyecto · Solvia">
+<meta property="og:description" content="La situación-problema, la solución, la ruta de trabajo y el entregable del proyecto final de TE1020: un cotizador solar con cálculos revisables.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Solvia: un rayo dorado sobre una celda solar azul rey, con el texto Cotizador solar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Acerca del proyecto · Solvia">
+<meta name="twitter:description" content="La situación-problema, la solución, la ruta de trabajo y el entregable del proyecto final de TE1020: un cotizador solar con cálculos revisables.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 220 220">
+      <defs>
+        <linearGradient id="lgDawn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A1850"/><stop offset=".55" stop-color="#1D41C4"/><stop offset="1" stop-color="#4D74E8"/></linearGradient>
+        <clipPath id="disc"><circle cx="110" cy="110" r="100"/></clipPath>
+      </defs>
+      <circle cx="110" cy="110" r="100" fill="url(#lgDawn)"/>
+      <g clip-path="url(#disc)" stroke="#FFFFFF" stroke-width="2.5" opacity="0.38">
+        <line x1="60" y1="0" x2="60" y2="220"/><line x1="110" y1="0" x2="110" y2="220"/><line x1="160" y1="0" x2="160" y2="220"/>
+        <line x1="0" y1="60" x2="220" y2="60"/><line x1="0" y1="110" x2="220" y2="110"/><line x1="0" y1="160" x2="220" y2="160"/>
+      </g>
+      <circle cx="110" cy="110" r="97" fill="none" stroke="#D4AF37" stroke-width="5"/>
+      <polygon points="124,34 72,118 106,118 92,186 150,98 114,98" fill="#D4AF37" stroke="#0A1850" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" id="prog" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Solvia, inicio">
+      <svg width="40" height="40" role="img" aria-label="Logo de Solvia"><use href="#logo"/></svg>
+      <span>Solvia</span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir el menú"><span class="menu-ico" aria-hidden="true"></span><span class="txt">Menú</span></button>
+    <nav id="mainNav" aria-label="Principal">
+      <a href="index.html#contexto">Contexto</a>
+      <a href="index.html#cotizador">Cotizador</a>
+      <a href="index.html#catalogo">Catálogo</a>
+      <a href="index.html#simulador">Simulador</a>
+      <a href="index.html#fotovoltaico">Cómo funciona</a>
+      <a href="index.html#memoria">Memoria de cálculo</a>
+      <a href="acerca.html" aria-current="page">Acerca del proyecto</a>
+      <a class="nav-cta" href="index.html#cotizador">Cotizar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="about-hero">
+  <div class="wrap">
+    <p class="eyebrow">Acerca del proyecto</p>
+    <h1>Qué es Solvia y por qué existe</h1>
+    <p class="lead">Solvia es el proyecto final de TE1020 · Análisis de Circuitos Eléctricos. El cotizador, el catálogo, el simulador de celdas y la memoria de cálculo viven en la <a href="index.html">página principal</a>; aquí está el contexto del trabajo.</p>
+    <p class="about-links"><a class="btn primary" href="index.html#cotizador">Ir al cotizador</a> <a class="btn ghost" href="index.html#memoria">Ver la memoria de cálculo</a></p>
+  </div>
+</section>
+
+<section id="reto" class="band-soft">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">La situación-problema</p>
+      <h2>De estudiante de ingeniería a consultor en energía solar</h2>
+      <p>Una empresa de soluciones fotovoltaicas necesita pasar de las ideas a las propuestas de venta. Su equipo requiere una herramienta que registre cuánto consume un cliente, seleccione paneles, inversores y baterías que existan en el mercado, y explique la inversión, el ahorro estimado y el periodo de recuperación.</p>
+      <p>El caso inicial es un aula escolar. La pregunta que guía el proyecto: <strong>¿cómo convertir un análisis de circuitos eléctricos en una herramienta confiable para cotizar y comunicar valor?</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="solucion">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">La solución</p>
+      <h2>Siete pasos, un solo flujo de trabajo</h2>
+      <p>Una aplicación web autocontenida: sin base de datos, con catálogos locales y todos los cálculos ejecutándose en el navegador.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div><h3>Tus datos y consumo</h3><p>Primero quién cotiza y dónde; después los equipos con su hora de uso arman un perfil de 24 horas, y el estado define la latitud y las horas solares pico de cada mes.</p></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>Paneles y 3D</h3><p>El cotizador 3D es este paso: colocas paneles sobre el techo, cambias la inclinación y ves el sol de cada mes y hora.</p></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Inversor</h3><p>Revisa tensión, corriente de cada MPPT y relación DC/AC con la ficha técnica; si el panel pide más corriente, calcula cuánto se recorta.</p></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M7 10v4M11 10v4"/></svg></div><h3>Baterías</h3><p>Dimensiona respaldo y autonomía, y simula la carga y descarga hora por hora con reserva y vida útil.</p></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Tarifa y finanzas</h3><p>Tarifas escalonadas de CFE con DAC, VPN, TIR, costo nivelado, reemplazo del inversor, sensibilidad y red contra híbrido.</p></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Cables y protecciones</h3><p>Caída de tensión con la ley de Ohm, calibre del conductor según la distancia que captures y protecciones sugeridas.</p></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Resultados y PDF</h3><p>Propuesta con folio, vigencia de 15 días y bloque de firma; también se imprime o se comparte con un enlace.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ruta">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Ruta de trabajo</p>
+      <h2>Cinco semanas, cinco evidencias</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="d">2–6 nov</div><h3>Ingreso</h3><p>Herramientas, repositorio, interfaz inicial y GitHub Pages. Primera versión publicada.</p></div>
+      <div class="step"><div class="n">2</div><div class="d">9–13 nov</div><h3>Conocer al cliente</h3><p>Inventario de cargas del aula, potencia y horas de operación. Módulo de consumo calculable.</p></div>
+      <div class="step"><div class="n">3</div><div class="d">16–20 nov</div><h3>Componentes reales</h3><p>Paneles, conexiones y catálogo con fichas técnicas y precios verificables.</p></div>
+      <div class="step"><div class="n">4</div><div class="d">23–27 nov</div><h3>Cotización</h3><p>Inversor, baterías, compatibilidad, costos, ahorros y recuperación.</p></div>
+      <div class="step"><div class="n">5</div><div class="d">30 nov–4 dic</div><h3>Presentación</h3><p>Validación, pruebas finales y PDF diseñado para el cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="propuesta" class="band-soft">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">El entregable</p>
+      <h2 style="font-size:clamp(32px,4.5vw,48px);margin-bottom:18px">Un documento que ayuda a decidir</h2>
+      <p>La aplicación genera un PDF que parece una propuesta real de una empresa de ingeniería. El cliente entiende qué se instalaría, cuánto costaría, cuánto podría ahorrar y por qué confiar en los resultados.</p>
+      <ul class="list" style="margin-top:22px">
+        <li>Portada con folio y vigencia de precios de 15 días</li>
+        <li>Consumo, sol y dimensionamiento con sus fórmulas</li>
+        <li>Componentes, compatibilidad, cables y protecciones</li>
+        <li>Recibo de CFE por bloques, VPN, TIR y costo nivelado</li>
+        <li>Sensibilidad y comparación red contra híbrido</li>
+        <li>Fuentes, limitaciones y bloque de firma</li>
+      </ul>
+    </div>
+    <div class="doc" aria-label="Ejemplo de estructura del reporte">
+      <div class="top"></div>
+      <h3>Propuesta solar</h3>
+      <p style="margin:0 0 16px;font-size:15px;color:var(--ink-2)">Estructura del reporte (sin cifras de ejemplo)</p>
+      <div class="row"><span>1. Portada: folio, vigencia y datos del cliente</span><b>→</b></div>
+      <div class="row"><span>2. Consumo y perfil de 24 horas</span><b>→</b></div>
+      <div class="row"><span>3. Sol y dimensionamiento</span><b>→</b></div>
+      <div class="row"><span>4. Componentes y compatibilidad</span><b>→</b></div>
+      <div class="row"><span>5. Producción contra carga</span><b>→</b></div>
+      <div class="row"><span>6. Cables y protecciones</span><b>→</b></div>
+      <div class="row"><span>7. Presupuesto y recibo de CFE</span><b>→</b></div>
+      <div class="row"><span>8. Finanzas y escenarios</span><b>→</b></div>
+      <div class="row"><span>9. Fuentes y firma</span><b>→</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Transparencia</p>
+      <h2>Una propuesta honesta</h2>
+    </div>
+    <div class="note">
+      <p>El resultado es un <strong>dimensionamiento y una cotización preliminar</strong>, no un proyecto ejecutivo autorizado para construcción.</p>
+      <p>Los ahorros son estimaciones que dependen de la tarifa en MXN/kWh, la irradiación y las pérdidas del sistema. No se prometen ahorros garantizados.</p>
+      <p>Cada producto del catálogo se acompaña de su enlace y la fecha de consulta, para que los precios y especificaciones se puedan verificar.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="pill">A01744281</span>
+    <p class="f-brand"><svg width="44" height="44" role="img" aria-label="Logo de Solvia"><use href="#logo"/></svg><span><strong>Solvia</strong> · Celdas solares</span></p>
+    <p>Proyecto final de TE1020 · Análisis de Circuitos Eléctricos</p>
+    <p>Alineado con el ODS 7 (Energía asequible y no contaminante) y el ODS 12 (Producción y consumo responsables).</p>
+  </div>
+</footer>
+<script src="js/fx/menu.js"></script>
+<script src="js/fx/progress.js"></script>
+</body>
+</html>

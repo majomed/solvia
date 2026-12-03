@@ -1,0 +1,74 @@
+/* Tokens de diseño de Solvia · paleta "Azul rey y oro".
+   Blanco y azul muy claro para las superficies, azul rey para lo importante y un dorado (no un amarillo chillón) para la luz del sol.
+   Código de color de las magnitudes (se repite en texto, gráficas, simulador y PDF):
+   azul rey = voltaje (V) · dorado = corriente (I) · azul marino = potencia (P = V · I). */
+:root{
+  /* base */
+  --night:#0A1850;
+  --night-2:#10277A;
+  --royal-deep:#14339A;
+  --ink:#0A1850;
+  --ink-2:#4A5780;
+  --paper:#FFFFFF;
+  --canvas:#F5F8FE;
+  --canvas-2:#EAF0FB;
+  --line:#DCE5F4;
+  --line-2:#BFCDE6;
+
+  /* azul rey y azul bajito */
+  --blue:#1D41C4;
+  --blue-2:#3F67E3;
+  --blue-soft:#E3ECFB;
+  --sky:#B8CCF3;
+
+  /* dorado */
+  --gold:#D4AF37;
+  --gold-2:#E9C96B;
+  --gold-deep:#B08A1A;
+  --gold-ink:#7A5B06;
+  --gold-soft:#FBF4DC;
+
+  /* estados */
+  --ok:#0F6B4F;
+  --warn:#8A5A00;
+  --fail:#C62828;
+
+  /* magnitudes eléctricas */
+  --mag-v:var(--blue);
+  --mag-i:var(--gold);
+  --mag-p:var(--night);
+
+  /* degradados: una línea de azul a oro y un fondo azul profundo */
+  --rule:linear-gradient(100deg,#1D41C4 0%,#6C93E8 52%,#D4AF37 100%);
+  --deep:linear-gradient(120deg,#0A1850 0%,#12307F 56%,#1D41C4 100%);
+
+  /* tipografía */
+  --display:'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --sans:'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+
+  /* forma */
+  --r1:8px;
+  --r2:14px;
+  --r3:20px;
+  --r4:28px;
+  --pill:999px;
+  --sh-1:0 1px 2px rgba(10,24,80,.05),0 10px 26px -14px rgba(10,24,80,.2);
+  --sh-2:0 2px 4px rgba(10,24,80,.06),0 26px 56px -28px rgba(20,51,154,.45);
+  --sh-float:0 16px 40px -16px rgba(10,24,80,.55);
+
+  /* nombres anteriores, por si algo del HTML o del JS los usa todavía */
+  --indigo:var(--royal-deep);
+  --sun:var(--gold);
+  --sun-ink:var(--gold-ink);
+  --sun-soft:var(--gold-soft);
+  --ivory:var(--canvas);
+  --ivory-2:var(--canvas-2);
+  --cream:var(--canvas);
+  --cobalt:var(--blue);
+  --navy:var(--royal-deep);
+  --ice:var(--blue-soft);
+  --mist:var(--canvas);
+  --line-blue:var(--line);
+  --yellow:var(--gold);
+  --brown:var(--royal-deep);
+}

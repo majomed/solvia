@@ -1,0 +1,20 @@
+/* Explicación del efecto fotovoltaico. */
+.pv{background:var(--canvas)}
+.pv .head{margin-bottom:44px}
+.pv-grid{display:grid;gap:44px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
+@media(max-width:900px){.pv-grid{grid-template-columns:1fr}}
+.pv-fig{margin:0;background:#fff;border-radius:var(--r4);padding:24px;box-shadow:var(--sh-1)}
+.pv-fig svg{display:block;width:100%;height:auto}
+.pv-fig svg text{font-family:var(--sans)}
+.pv-fig figcaption{font-size:14.5px;margin-top:10px;color:var(--ink-2)}
+.pv-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pv-steps li{display:flex;gap:18px;align-items:flex-start;padding:20px 22px;background:#fff;border-radius:var(--r3)}
+.pv-steps .n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:600 18px/1 var(--display);color:#fff;background:var(--blue)}
+.pv-steps li:last-child .n{background:var(--gold);color:var(--night)}
+.pv-steps h3{font-size:19px;margin-bottom:4px}
+.pv-steps p{margin:0;font-size:16px;color:var(--ink-2)}
+.pv-lab{margin-top:36px;background:var(--gold-soft);border:2px solid var(--gold);border-radius:var(--r4);padding:32px 36px;color:var(--night)}
+.pv-lab h3{font:600 clamp(22px,2.6vw,28px)/1.15 var(--display);letter-spacing:-.025em;margin-bottom:12px;color:var(--night)}
+.pv-lab p{margin:0 0 12px;max-width:80ch}
+.pv-lab .list li::before{background:var(--night)}
+.pv-lab .btn.primary:hover{background:var(--blue)}

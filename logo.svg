@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Logo de Solvia: un rayo dorado sobre una celda solar azul rey">
+  <defs>
+    <linearGradient id="d" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0A1850"/><stop offset=".55" stop-color="#1D41C4"/><stop offset="1" stop-color="#4D74E8"/></linearGradient>
+    <clipPath id="disc"><circle cx="110" cy="110" r="100"/></clipPath>
+  </defs>
+  <circle cx="110" cy="110" r="100" fill="url(#d)"/>
+  <g clip-path="url(#disc)" stroke="#FFFFFF" stroke-width="2.5" opacity="0.38">
+    <line x1="60" y1="0" x2="60" y2="220"/><line x1="110" y1="0" x2="110" y2="220"/><line x1="160" y1="0" x2="160" y2="220"/>
+    <line x1="0" y1="60" x2="220" y2="60"/><line x1="0" y1="110" x2="220" y2="110"/><line x1="0" y1="160" x2="220" y2="160"/>
+  </g>
+  <circle cx="110" cy="110" r="97" fill="none" stroke="#D4AF37" stroke-width="5"/>
+  <polygon points="124,34 72,118 106,118 92,186 150,98 114,98" fill="#D4AF37" stroke="#0A1850" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+</svg>
